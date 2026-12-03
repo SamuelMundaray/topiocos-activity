@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoL Meta Tier List — Parche Actual (5 Niveles de Estrellas)</title>
+  <meta name="description" content="Tier list interactiva del meta actual de League of Legends organizada en 5 niveles de estrellas, con filtros por rol, estadísticas y modo personalizable." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2L31 9.5V26.5L18 34L5 26.5V9.5L18 2Z" stroke="currentColor" stroke-width="2" />
+            <path d="M18 7L26 11.8V24.2L18 29L10 24.2V11.8L18 7Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.2" />
+            <path d="M18 11.5L19.9 15.6L24.4 16.2L21.1 19.3L22 23.8L18 21.6L14 23.8L14.9 19.3L11.6 16.2L16.1 15.6L18 11.5Z" fill="#F0E6D2" />
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">LEAGUE OF LEGENDS · SOLO QUEUE</p>
+          <h1>Tier List del Meta Actual</h1>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <div class="meta-pill" id="patch-pill" title="Versión de datos del parche">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span>Parche <strong id="patch-version">16.23</strong></span>
+        </div>
+        <div class="meta-pill meta-pill--subtle">
+          <span>Liga ref.: <strong>Esmeralda+</strong></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Resumen rápido del meta -->
+    <section class="meta-summary" aria-label="Resumen del meta">
+      <article class="kpi-card">
+        <span class="kpi-label">Campeones Analizados</span>
+        <strong class="kpi-value" id="kpi-total">50</strong>
+        <span class="kpi-sub">Distribuidos en 5 niveles</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Mejor Win Rate (5★)</span>
+        <strong class="kpi-value kpi-value--gold" id="kpi-best-wr">—</strong>
+        <span class="kpi-sub" id="kpi-best-wr-sub">Cargando datos...</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Mayor Presencia</span>
+        <strong class="kpi-value kpi-value--cyan" id="kpi-top-presence">—</strong>
+        <span class="kpi-sub" id="kpi-top-presence-sub">Pick + Ban Rate</span>
+      </article>
+      <article class="kpi-card kpi-card--insight">
+        <span class="kpi-label">Lectura del Parche</span>
+        <p class="kpi-insight-text" id="meta-insight-text">
+          Prioridad en escaramuzas tempranas alrededor de objetivos neutrales, control de oleadas en medio y tiradores con buen escalado crítico.
+        </p>
+      </article>
+    </section>
+
+    <!-- Barra de controles -->
+    <section class="controls-bar" aria-label="Filtros y modo de visualización">
+      <div class="role-tabs" role="tablist" aria-label="Filtrar por línea">
+        <button class="role-tab is-active" data-role="all" role="tab" aria-selected="true">Todos</button>
+        <button class="role-tab" data-role="Top" role="tab" aria-selected="false">Top</button>
+        <button class="role-tab" data-role="Jungla" role="tab" aria-selected="false">Jungla</button>
+        <button class="role-tab" data-role="Mid" role="tab" aria-selected="false">Mid</button>
+        <button class="role-tab" data-role="ADC" role="tab" aria-selected="false">ADC</button>
+        <button class="role-tab" data-role="Soporte" role="tab" aria-selected="false">Soporte</button>
+      </div>
+
+      <div class="controls-right">
+        <label class="search-box" aria-label="Buscar campeón">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <input type="search" id="search-input" placeholder="Buscar campeón o estilo..." autocomplete="off" />
+        </label>
+
+        <select id="sort-select" class="select-control" aria-label="Ordenar campeones dentro de cada nivel">
+          <option value="meta">Orden: Poder en Meta</option>
+          <option value="winRate">Orden: Mayor Win Rate</option>
+          <option value="pickRate">Orden: Mayor Pick Rate</option>
+          <option value="banRate">Orden: Mayor Ban Rate</option>
+          <option value="name">Orden: Alfabético (A-Z)</option>
+        </select>
+
+        <select id="star-filter" class="select-control" aria-label="Filtrar por nivel de estrellas">
+          <option value="all">Niveles: Todos (1★ - 5★)</option>
+          <option value="5">Solo 5 Estrellas</option>
+          <option value="4">Solo 4 Estrellas</option>
+          <option value="3">Solo 3 Estrellas</option>
+          <option value="2">Solo 2 Estrellas</option>
+          <option value="1">Solo 1 Estrella</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Barra de modo personalizado -->
+    <section class="editor-toolbar" aria-label="Herramientas de personalización">
+      <div class="editor-left">
+        <button type="button" id="toggle-custom-mode" class="btn btn--secondary" aria-pressed="false">
+          <span class="btn-icon" aria-hidden="true">✦</span>
+          <span id="custom-mode-label">Personalizar Tier List</span>
+        </button>
+        <p class="editor-hint" id="editor-hint">
+          Haz clic en cualquier campeón para ver su análisis del meta, o activa el modo personalizable para mover campeones entre estrellas.
+        </p>
+      </div>
+      <div class="editor-actions" id="editor-actions" hidden>
+        <button type="button" id="btn-export" class="btn btn--ghost">Copiar Resumen</button>
+        <button type="button" id="btn-reset" class="btn btn--danger">Restablecer Meta</button>
+      </div>
+    </section>
+
+    <!-- Contenedor principal de la Tier List de 5 niveles -->
+    <section class="tier-list" id="tier-list" aria-label="Tier List por estrellas">
+      <!-- Renderizado dinámicamente por app.js -->
+    </section>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <p>No se encontraron campeones con los filtros actuales.</p>
+      <button type="button" id="btn-clear-filters" class="btn btn--secondary">Limpiar filtros</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Proyecto web de análisis del meta de League of Legends · Datos visuales vía Riot Data Dragon.
+      </p>
+      <p class="footer-note">
+        Esta aplicación no está avalada por Riot Games y refleja una referencia de Solo Queue para estudio y consulta.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal de detalle del campeón -->
+  <div class="modal-backdrop" id="champion-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-champ-name">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar detalle">&times;</button>
+      <div class="modal-hero" id="modal-hero">
+        <div class="modal-hero-overlay"></div>
+        <div class="modal-hero-content">
+          <div class="modal-avatar-wrap">
+            <img id="modal-avatar" src="" alt="" />
+          </div>
+          <div>
+            <div class="modal-badges">
+              <span class="role-badge" id="modal-role"></span>
+              <span class="tier-badge" id="modal-stars"></span>
+            </div>
+            <h2 id="modal-champ-name"></h2>
+            <p class="modal-champ-title" id="modal-champ-title"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Win Rate</span>
+            <strong class="stat-val" id="modal-wr"></strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Pick Rate</span>
+            <strong class="stat-val" id="modal-pr"></strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Ban Rate</span>
+            <strong class="stat-val" id="modal-br"></strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Dificultad</span>
+            <strong class="stat-val" id="modal-diff"></strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>¿Por qué ocupa este nivel en el meta?</h3>
+          <p id="modal-reason"></p>
+        </div>
+
+        <div class="modal-columns">
+          <div class="modal-section">
+            <h3>Fortalezas y Pico de Poder</h3>
+            <p id="modal-spike"></p>
+            <div class="tag-list" id="modal-tags"></div>
+          </div>
+          <div class="modal-section">
+            <h3>Construcción y Matchups</h3>
+            <p><strong>Runa clave:</strong> <span id="modal-rune"></span></p>
+            <p><strong>Objetos núcleo:</strong> <span id="modal-build"></span></p>
+            <p><strong>Counters principales:</strong> <span id="modal-counters"></span></p>
+          </div>
+        </div>
+
+        <div class="modal-move-bar" id="modal-move-bar">
+          <span>Cambiar nivel manualmente:</span>
+          <div class="modal-star-buttons" id="modal-star-buttons"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
